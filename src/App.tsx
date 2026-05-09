@@ -41,8 +41,15 @@ function App() {
           My Sorting Visualizer
         </h1>
         <div className="flex flex-col items-center gap-4">
-          <div className="flex items-end even:bg-gray-200">
-            <Bars count={count()} order={order()} />
+          <div className="flex items-start gap-4">
+            <span className="flex items-end even:bg-gray-200">
+              <Bars count={count()} order={order()} />
+            </span>
+            <span className="rotate-90 w-15">
+              <p className="w-max">delay: {delay()} ms</p>
+              <input className="w-96" type="range" min="1" max="500" value={delay()}
+                onInput={(e) => setDelay(Number(e.currentTarget.value))} />
+            </span>
           </div>
           <input
             type="range"
@@ -63,24 +70,15 @@ function App() {
               className="border border-border rounded px-3 py-1 text-text-h bg-bg"
             />
           </p>
-          <button className="px-4 py-2 hover:bg-emerald-600 bg-emerald-500 text-white rounded min-w-30 disabled:opacity-50" onClick={randomize} disabled={isSorting()}>
-            Randomize
-          </button>
-          <textarea className="w-full h-64 p-4 border border-gray-300 rounded-lg resize-none" placeholder="sorting algorithm..."></textarea>
           <span className="flex gap-4">
+            <button className="px-4 py-2 hover:bg-emerald-600 bg-emerald-500 text-white rounded min-w-30 disabled:opacity-50" onClick={randomize} disabled={isSorting()}>
+              Randomize
+            </button>
             <button className="px-4 py-2  hover:bg-emerald-600 bg-emerald-500 text-white rounded min-w-30 disabled:opacity-50" onClick={sort} disabled={isSorting()}>
               Sort
             </button>
-            {/* toggle visibility of advanced options (delay, etc.)*/}
-            <button className="px-4 py-2  hover:bg-emerald-600 bg-emerald-500 text-white rounded disabled:opacity-50"
-              onClick={() => document.getElementById('advanced-options')?.classList.toggle('hidden')}>
-              ⚙
-            </button>
           </span>
-          <div id="advanced-options" className="flex flex-col items-center gap-4 hidden">
-            <p className="text-text">delay: {delay()} ms</p>
-            <input type="range" min="10" max="1000" value={delay()} onInput={(e) => setDelay(Number(e.currentTarget.value))} className="w-64 lg:w-80" disabled={isSorting()} />
-          </div>
+          <textarea className="w-full h-64 p-4 border border-gray-300 rounded-lg resize-none" placeholder="sorting algorithm..."></textarea>
         </div>
       </section>
     </>
